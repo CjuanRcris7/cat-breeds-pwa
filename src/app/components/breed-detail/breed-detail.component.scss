@@ -1,0 +1,73 @@
+.detail-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.back-btn {
+  margin-bottom: 16px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  padding: 80px 0;
+}
+
+.detail-card {
+  margin-bottom: 24px;
+}
+
+.detail-img {
+  width: 100%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 4px 4px 0 0;
+}
+
+h2 {
+  font-size: 2rem;
+  margin: 16px 0 8px;
+}
+
+p {
+  margin: 6px 0;
+}
+
+.description {
+  margin-top: 12px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.traits-accordion {
+  display: block;
+}
+
+.traits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.trait-row {
+  display: grid;
+  grid-template-columns: 180px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+}
+
+.trait-label {
+  font-size: 0.9rem;
+}
+
+.trait-bar {
+  border-radius: 4px;
+}
+
+.trait-value {
+  font-size: 0.85rem;
+  color: #666;
+  text-align: right;
+}

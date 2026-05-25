@@ -1,0 +1,11 @@
+<mat-card class="breed-card" (click)="goToDetail()">
+  <img mat-card-image [src]="getImageUrl()" [alt]="breed.name" class="breed-img" />
+  <mat-card-content>
+    <h3>{{ breed.name }}</h3>
+    <p class="origin">{{ breed.origin }}</p>
+    <p class="temperament">{{ breed.temperament }}</p>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-button color="primary" (click)="goToDetail()">Ver detalles</button>
+  </mat-card-actions>
+</mat-card>

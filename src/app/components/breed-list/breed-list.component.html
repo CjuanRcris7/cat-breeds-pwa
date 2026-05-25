@@ -1,0 +1,57 @@
+<div class="list-toolbar">
+  <h2>Razas de gatos</h2>
+  <button mat-icon-button (click)="toggleView()" [title]="viewMode() === 'cards' ? 'Vista tabla' : 'Vista tarjetas'">
+    @if (viewMode() === 'cards') {
+      <mat-icon>table_rows</mat-icon>
+    } @else {
+      <mat-icon>grid_view</mat-icon>
+    }
+  </button>
+</div>
+
+@if (loading()) {
+  <div class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else {
+
+  @if (viewMode() === 'cards') {
+    <div class="cards-grid" [@listAnimation]="breeds().length">
+      @for (breed of breeds(); track breed.id) {
+        <app-breed-card [breed]="breed" />
+      }
+    </div>
+  } @else {
+    <table mat-table [dataSource]="breeds()" class="breeds-table">
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let breed">{{ breed.name }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="origin">
+        <th mat-header-cell *matHeaderCellDef>Origen</th>
+        <td mat-cell *matCellDef="let breed">{{ breed.origin }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="life_span">
+        <th mat-header-cell *matHeaderCellDef>Vida</th>
+        <td mat-cell *matCellDef="let breed">{{ breed.life_span }} años</td>
+      </ng-container>
+
+      <ng-container matColumnDef="temperament">
+        <th mat-header-cell *matHeaderCellDef>Temperamento</th>
+        <td mat-cell *matCellDef="let breed">{{ breed.temperament }}</td>
+      </ng-container>
+
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef></th>
+        <td mat-cell *matCellDef="let breed">
+          <button mat-button color="primary" (click)="goToDetail(breed.id)">Ver</button>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" (click)="goToDetail(row.id)" class="table-row"></tr>
+    </table>
+  }
+}

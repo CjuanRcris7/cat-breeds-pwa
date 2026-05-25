@@ -1,0 +1,48 @@
+<div class="detail-container">
+  <button mat-button color="primary" (click)="goBack()" class="back-btn">
+    <mat-icon>arrow_back</mat-icon> Volver
+  </button>
+
+  @if (loading()) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  }
+
+  @if (!loading() && breed()) {
+    <mat-card class="detail-card">
+      <img [src]="getImageUrl()" [alt]="breed()!.name" class="detail-img" />
+
+      <mat-card-content>
+        <h2>{{ breed()!.name }}</h2>
+        <p class="origin"><strong>Origen:</strong> {{ breed()!.origin }}</p>
+        <p class="lifespan"><strong>Esperanza de vida:</strong> {{ breed()!.life_span }} años</p>
+        <p class="weight"><strong>Peso:</strong> {{ breed()!.weight.metric }} kg</p>
+        <p class="temperament"><strong>Temperamento:</strong> {{ breed()!.temperament }}</p>
+        <p class="description">{{ breed()!.description }}</p>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-accordion class="traits-accordion">
+      <mat-expansion-panel expanded>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Características de la raza</mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <div class="traits-list">
+          @for (trait of getTraits(); track trait.label) {
+            <div class="trait-row">
+              <span class="trait-label">{{ trait.label }}</span>
+              <mat-progress-bar
+                mode="determinate"
+                [value]="traitPercent(trait.value)"
+                class="trait-bar"
+              ></mat-progress-bar>
+              <span class="trait-value">{{ trait.value }}/5</span>
+            </div>
+          }
+        </div>
+      </mat-expansion-panel>
+    </mat-accordion>
+  }
+</div>
